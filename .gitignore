@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+audio/
+hand_landmarker.task
+synth_engine.py
+preview_frame.png
