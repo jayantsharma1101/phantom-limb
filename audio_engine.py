@@ -161,13 +161,16 @@ class AudioEngine:
 
     def update(self, hand1=None, hand2=None):
         with self._lock:
-            # Hand 1: volume only.
-            # Pinch (thumb-index distance) → gain.  When hand 1 leaves frame
-            # the gain target is left unchanged — the track keeps playing at
-            # whatever level it was at.
-            if hand1 is not None:
+            # Mute when nobody is in frame.
+            if hand1 is None and hand2 is None:
+                self._gain_target = 0.0
+            elif hand1 is not None:
+                # Hand 1 controls gain via pinch distance.
                 pinch_dist = hand1.pinch.get("index", 0.25)
                 self._gain_target = min(1.0, pinch_dist / 0.25)
+            else:
+                # Hand 2 only — no hand 1 to dim it, so play at full volume.
+                self._gain_target = 1.0
 
             # Hand 2: everything else — speed, pan, filter, stutter.
             if hand2 is not None:
